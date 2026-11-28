@@ -1,6 +1,6 @@
 package com.impl;
 import java.util.List;
-import com.model.Employee;
+import com.entity.Employee;
 import com.service.EmployeeService;
 
 public class EmployeeServiceImpl implements EmployeeService {

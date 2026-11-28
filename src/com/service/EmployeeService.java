@@ -1,5 +1,5 @@
 package com.service;
-import com.model.Employee;
+import com.entity.Employee;
 import java.util.List;
 
 public interface EmployeeService {
