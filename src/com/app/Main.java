@@ -1,12 +1,24 @@
 package com.app;
-import com.model.Employee;
+
+import com.entity.Employee;
+import com.impl.EmployeeServiceImpl;
+import com.repository.EmployeeRepository;
+import com.repository.InMemoryEmployeeRepository;
 import com.service.EmployeeService;
+import com.view.ConsoleView;
+
+import java.io.Console;
 
 public class Main {
+
     public static void main(String[] args) {
-        
-        // Entry point of the application
+        EmployeeRepository<Employee, Integer> employeeRepository = new InMemoryEmployeeRepository();
+        EmployeeService employeeService = new EmployeeServiceImpl(employeeRepository);
+        loadSampleData(employeeService);
         System.out.println("Welcome to the Employee Management System!");
+        //employeeService.getAllEmployees().forEach(System.out::println);
+        ConsoleView view = new ConsoleView(employeeService);
+        view.start();
     }
 
     public static void loadSampleData(EmployeeService employeeService) {

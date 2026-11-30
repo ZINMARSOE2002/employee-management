@@ -1,9 +1,8 @@
 package com.repository;
 import com.exception.DuplicateEmployeeException;
 import com.entity.Employee;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
 
 public class InMemoryEmployeeRepository implements EmployeeRepository<Employee, Integer> {
     
@@ -18,8 +17,8 @@ public class InMemoryEmployeeRepository implements EmployeeRepository<Employee, 
 }
 
     @Override
-    public Employee findById(Integer id) {
-        return storage.get(id);
+    public Optional<Employee> findById(Integer id) {
+        return Optional.ofNullable(storage.get(id));
     }
 
     @Override
@@ -34,6 +33,10 @@ public class InMemoryEmployeeRepository implements EmployeeRepository<Employee, 
 
     @Override
     public List<Employee> findAll() {
-        return List.copyOf(storage.values());
+        List<Employee> employees = new ArrayList<>();
+        for (Employee employee : storage.values()) {
+            employees.add(employee);
+        }
+        return employees;
     }
 }
