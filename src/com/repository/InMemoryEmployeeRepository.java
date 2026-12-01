@@ -10,10 +10,7 @@ public class InMemoryEmployeeRepository implements EmployeeRepository<Employee, 
 
     @Override
     public void add(Employee employee) {
-        if (storage.containsKey(employee.getId())) {
-            throw new DuplicateEmployeeException("An employee with id " + employee.getId() + " already exists.");
-        }
-        storage.put(employee.getId(), employee);
+
 }
 
     @Override

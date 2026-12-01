@@ -17,8 +17,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     //add employee
     @Override 
     public void addEmployee(Employee employee) {
-         validateEmployee(employee);
-         employeeRepository.add(employee);
+
     }
 
     //get all employees
