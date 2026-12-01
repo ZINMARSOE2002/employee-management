@@ -8,13 +8,16 @@ import com.service.EmployeeService;
 import com.view.ConsoleView;
 
 import java.io.Console;
-
+//view(controller),
+// service,
+// repository,
+// database
 public class Main {
 
     public static void main(String[] args) {
         EmployeeRepository<Employee, Integer> employeeRepository = new InMemoryEmployeeRepository();
         EmployeeService employeeService = new EmployeeServiceImpl(employeeRepository);
-        loadSampleData(employeeService);
+        //loadSampleData(employeeService);
         System.out.println("Welcome to the Employee Management System!");
         //employeeService.getAllEmployees().forEach(System.out::println);
         ConsoleView view = new ConsoleView(employeeService);

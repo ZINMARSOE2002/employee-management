@@ -21,7 +21,7 @@ public class ConsoleView {
         boolean running = true;
         while(running){
             printMenu();
-            int choice = readInt("Choose an option:::::::::: ");
+            int choice = readInt("Choose an operation:::::::::: ");
             switch(choice){
                 case 1:
                     addEmployee();
