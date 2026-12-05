@@ -27,7 +27,7 @@ public class ConsoleView {
                     addEmployee();
                     break;
                 case 2:
-                    employeeService.updateEmployee(null);
+                    updateEmployee();
                     break;
                 case 3:
                     employeeService.deleteEmployee(0);
@@ -36,7 +36,7 @@ public class ConsoleView {
                     showAllEmployees();
                     break;
                 case 5:
-                    employeeService.getEmployeeById(0);
+                    getEmployeeById();
                     break;
                 case 6:
                     employeeService.getEmployeesByDepartment(null);
@@ -115,6 +115,38 @@ public class ConsoleView {
         String departmentName = readRequiredText("Department Name: ");
         double salary = readDouble("Employee Salary: ");
         return new Employee(id, name, departmentName, salary);
+    }
+
+    private void getEmployeeById(){
+        try {
+            int id = readInt("Employee ID: ");
+            Employee employee = employeeService.getEmployeeById(id);
+            System.out.println("Id:" + employee.getId()+ " Name:" +employee.getName() +" Department:"
+                    +employee.getDepartment() +" Salary:"+ employee.getSalary());
+        }catch(InvalidEmployeeException e){
+            System.out.println(e.getMessage());
+        }
+
+    }
+
+    private void updateEmployee(){
+        try {
+            int id = readInt("Employee ID: ");
+            Employee employee = employeeService.getEmployeeById(id);
+            if (employee == null) {
+                throw new InvalidEmployeeException("Employee with id " + id + " does not exist.");
+            }
+            String name = readRequiredText("Employee Name: ");
+            String departmentName = readRequiredText("Department Name: ");
+            double salary = readDouble("Employee Salary: ");
+            employee.setName(name);
+            employee.setDepartment(departmentName);
+            employee.setSalary(salary);
+            employeeService.updateEmployee(employee);
+            System.out.println("Employee updated successfully.");
+        }catch(InvalidEmployeeException e){
+            System.out.println(e.getMessage());
+        }
     }
 
     private String readRequiredText(String prompt){

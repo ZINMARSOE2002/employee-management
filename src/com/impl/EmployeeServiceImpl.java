@@ -1,6 +1,8 @@
 package com.impl;
 import java.security.InvalidParameterException;
 import java.util.List;
+import java.util.Optional;
+
 import com.entity.Employee;
 import com.exception.InvalidEmployeeException;
 import com.repository.EmployeeRepository;
@@ -17,7 +19,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     //add employee
     @Override 
     public void addEmployee(Employee employee) {
-
+         validateEmployee(employee);
+         employeeRepository.add(employee);
     }
 
     //get all employees
@@ -29,7 +32,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     //get employee by id
     @Override
     public Employee getEmployeeById(int id){
-        return null;
+        Optional<Employee> employee = employeeRepository.findById(id);
+        if(employee.isPresent()){
+            return employee.get();
+        }
+        throw new InvalidEmployeeException("Employee does not exit with id " + id);
     }
 
     //get employees by department
@@ -41,7 +48,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     //update employee
     @Override
     public void updateEmployee(Employee employee){
-        
+        validateEmployee(employee);
+        employeeRepository.update(employee);
     }
 
     //delete employee
