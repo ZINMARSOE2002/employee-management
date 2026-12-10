@@ -30,7 +30,7 @@ public class ConsoleView {
                     updateEmployee();
                     break;
                 case 3:
-                    employeeService.deleteEmployee(0);
+                    deleteEmployee();
                     break;
                 case 4:
                     showAllEmployees();
@@ -144,6 +144,21 @@ public class ConsoleView {
             employee.setSalary(salary);
             employeeService.updateEmployee(employee);
             System.out.println("Employee updated successfully.");
+        }catch(InvalidEmployeeException e){
+            System.out.println(e.getMessage());
+        }
+    }
+    private void deleteEmployee(){
+        
+        try{
+            int id = readInt("Enter Employee ID: ");
+            Employee employee = employeeService.getEmployeeById(id);
+            boolean isDelete = employeeService.deleteEmployee(id);
+            if(isDelete){
+                System.out.println("Successfully deleted");
+            }else{
+                System.out.println(" Error occoured");
+            }
         }catch(InvalidEmployeeException e){
             System.out.println(e.getMessage());
         }

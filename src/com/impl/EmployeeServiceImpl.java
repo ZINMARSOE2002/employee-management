@@ -54,7 +54,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     //delete employee
     @Override
-    public void deleteEmployee(int id){
+    public boolean deleteEmployee(int id){
+       boolean isDelete = employeeRepository.deleteById(id);
+       return isDelete;
 
     }
 

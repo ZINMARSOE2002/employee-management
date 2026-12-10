@@ -28,7 +28,10 @@ public class InMemoryEmployeeRepository implements EmployeeRepository<Employee, 
 
     @Override
     public boolean deleteById(Integer id) {
-        return storage.remove(id) != null;
+        //return storage.remove(id) != null;
+        boolean isDelete = false;
+       isDelete = storage.remove(id) != null ? true : false;
+       return isDelete;
     }
 
     @Override

@@ -20,7 +20,8 @@ public interface EmployeeService {
     public void updateEmployee(Employee employee);
 
     //delete employee
-    public void deleteEmployee(int id);
+    public bollean deleteEmployee(int id);
+
 
     //get employees by minimumsalary
     public List<Employee> getEmployeesByMinimumSalary(double minimumSalary);
