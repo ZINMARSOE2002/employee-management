@@ -52,13 +52,19 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeRepository.update(employee);
     }
 
-    //delete employee
     @Override
-    public boolean deleteEmployee(int id){
-       boolean isDelete = employeeRepository.deleteById(id);
-       return isDelete;
-
+    public Boolean deleteEmployee(int id) {
+        boolean isDelete = employeeRepository.deleteById(id);
+        return isDelete;
     }
+
+    //delete employee
+//    @Override
+//    public boolean deleteEmployee(int id){
+//       boolean isDelete = employeeRepository.deleteById(id);
+//       return isDelete;
+//
+//    }
 
     //get employees by minimumsalary
     @Override

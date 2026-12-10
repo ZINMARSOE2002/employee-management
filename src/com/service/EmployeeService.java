@@ -20,7 +20,7 @@ public interface EmployeeService {
     public void updateEmployee(Employee employee);
 
     //delete employee
-    public bollean deleteEmployee(int id);
+    public Boolean deleteEmployee(int id);
 
 
     //get employees by minimumsalary
