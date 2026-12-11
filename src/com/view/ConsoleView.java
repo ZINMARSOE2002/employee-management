@@ -152,7 +152,7 @@ public class ConsoleView {
         
         try{
             int id = readInt("Enter Employee ID: ");
-            Employee employee = employeeService.getEmployeeById(id);
+            employeeService.getEmployeeById(id);
             boolean isDelete = employeeService.deleteEmployee(id);
             if(isDelete){
                 System.out.println("Successfully deleted");
